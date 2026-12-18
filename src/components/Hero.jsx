@@ -4,27 +4,27 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="flex min-h-[calc(100svh-4.25rem)] w-full flex-col justify-between border-b border-rule px-6 pb-10 pt-10 md:px-10 md:pb-12 md:pt-14 lg:px-14 xl:px-20"
+      className="w-full border-b border-rule px-6 pb-14 pt-12 md:px-10 md:pb-20 md:pt-16 lg:px-14 xl:px-20"
     >
       <div>
         <p className="text-sm font-medium tracking-wide text-accent">
           {profile.role} · {profile.location}
         </p>
 
-        <h1 className="mt-5 font-display text-[clamp(3rem,12vw,13rem)] font-semibold leading-[0.88] tracking-[-0.04em] text-ink">
+        <h1 className="mt-4 font-display text-[clamp(3rem,12vw,13rem)] font-semibold leading-[0.88] tracking-[-0.04em] text-ink">
           Divyansh
           <br />
           Khandelwal
         </h1>
       </div>
 
-      <div className="mt-16 flex flex-col justify-between gap-8 pt-10 md:flex-row md:items-end">
+      <div className="mt-10 flex flex-col justify-between gap-8 md:mt-12 md:flex-row md:items-end">
         <div>
           <p className="max-w-measure text-[17px] leading-[1.6] text-muted md:text-[18px]">
             {profile.positioning}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
             <a
               href={profile.github}
               target="_blank"
