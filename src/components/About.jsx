@@ -43,46 +43,6 @@ export default function About() {
               ))}
             </ul>
           </div>
-
-          {/* Research */}
-          <div>
-            <h3 className="border-b border-rule pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-              Research
-            </h3>
-            <ul className="divide-y divide-rule border-b border-rule">
-              {about.research.map((item) => (
-                <li key={item.title} className="py-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-medium text-ink">{item.title}</p>
-                    <span className="border border-rule bg-surface px-2 py-0.5 font-mono text-[11px] text-ink">
-                      {item.status}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-sm text-muted">{item.org} · {item.period}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Internship Experience */}
-          <div>
-            <h3 className="border-b border-rule pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-              Experience
-            </h3>
-            <ul className="divide-y divide-rule border-b border-rule">
-              {about.experience.map((exp) => (
-                <li key={exp.title} className="py-4">
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <p className="font-medium text-ink">{exp.title}</p>
-                    <span className="font-mono text-xs text-muted">{exp.period}</span>
-                  </div>
-                  <p className="mt-0.5 text-sm text-muted">{exp.org}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{exp.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

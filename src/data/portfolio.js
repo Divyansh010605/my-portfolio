@@ -14,7 +14,6 @@ export const profile = {
   indexMeta: [
     { label: 'Focus', value: 'Medical Imaging · Agentic RAG · Systems' },
     { label: 'Education', value: 'B.Tech CSE (AI), NIIT University (2023–2027)' },
-    { label: 'Research', value: 'ICSCC 2026 (Presented)' },
     { label: 'Location', value: 'India' },
   ],
 };
@@ -126,32 +125,6 @@ export const projects = [
     diagramTitle: 'PostgreSQL + Kafka + Worker Fleet Topology',
     note: null,
   },
-  {
-    slug: 'edgeris',
-    index: '05',
-    title: 'EdgeRIS',
-    category: 'Edge AI · Medical Imaging',
-    year: '2026',
-    summary:
-      'Point-of-care medical imaging inference pipeline targeting NVIDIA Jetson Orin Nano for offline clinical triage.',
-    problem:
-      'Rural clinics and mobile screening units cannot rely on cloud GPU round-trips or stable internet connectivity for chest radiograph triage.',
-    approach:
-      'Adapted the Advance-RIS multi-disease screening models for edge execution using ONNX / TensorRT FP16 quantization, paired with a local DICOM StoreSCP listener so X-ray modalities can push studies directly over a clinic LAN.',
-    stack: ['NVIDIA Jetson Orin Nano', 'TensorRT', 'ONNX', 'PyTorch', 'DICOM'],
-    metrics: [
-      { label: 'Edge Latency', value: '~15s per full 3-model study + LayerCAM fusion (Jetson Orin)' },
-      // TODO: Verify exact Jetson Orin Nano 8GB power-mode / memory footprint numbers and public repo URL
-    ],
-    links: {
-      // TODO: Add EdgeRIS repository URL once public (currently referencing Advance-RIS edge docs)
-      repo: 'https://github.com/Divyansh010605/Advance-RIS',
-      demo: null,
-    },
-    screenshot: null,
-    diagramTitle: 'Jetson Orin Nano Offline Triage Node',
-    note: 'TODO: Dedicated EdgeRIS repository link pending public release.',
-  },
 ];
 
 export const about = {
@@ -166,26 +139,6 @@ export const about = {
       title: 'B.Tech in Computer Science & Engineering (AI Specialization)',
       org: 'NIIT University, Neemrana',
       detail: 'Coursework and research focused on deep learning, computer vision, and distributed systems.',
-    },
-  ],
-  experience: [
-    {
-      // TODO: Replace with your actual internship role, organization, dates, and concrete deliverables
-      period: 'TODO · Dates',
-      title: 'AI/ML Engineering Intern (TODO: Company & Role)',
-      org: 'TODO: Organization Name',
-      detail: 'TODO: Add 1–2 plain sentences describing what you built, the stack used, and measurable outcomes.',
-      isTodo: true,
-    },
-  ],
-  research: [
-    {
-      period: '2026',
-      status: 'Presented (Not Published)',
-      title: 'Research Paper Presented at ICSCC 2026',
-      // TODO: Add exact paper title and co-authors
-      org: 'International Conference on Smart Computing and Communication (ICSCC 2026)',
-      detail: 'Presented work on explainable medical imaging / AI screening. TODO: Insert exact paper title.',
     },
   ],
 };
