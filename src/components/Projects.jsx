@@ -1,111 +1,184 @@
-import { FiArrowUpRight as ArrowUpRight, FiGithub as Github } from 'react-icons/fi';
-
-const projects = [
-  {
-    title: 'Advance-RIS',
-    category: 'Applied AI · Computer Vision',
-    description:
-      'Research-focused chest X-ray screening with a DenseNet, ResNet, and Swin Transformer ensemble. Includes DICOM workflows, Grad-CAM explanations, uncertainty estimates, and report generation.',
-    tech: ['PyTorch', 'FastAPI', 'React', 'ONNX', 'DICOM'],
-    github: 'https://github.com/Divyansh010605/Advance-RIS',
-    note: 'Research and education project — not for clinical diagnosis.',
-  },
-  {
-    title: 'RAGFlow_Enterprise_AI',
-    category: 'Generative AI · Agentic RAG',
-    description:
-      'A multi-agent knowledge assistant that combines document retrieval with SQL and knowledge-graph queries, returning evidence-grounded responses with citations.',
-    tech: ['FastAPI', 'RAG', 'Qdrant', 'Neo4j', 'Gemini'],
-    github: 'https://github.com/Divyansh010605/RAGFlow_Enterprise_AI',
-  },
-  {
-    title: 'Distributed-Job-Scheduling-Platform',
-    category: 'Backend · Distributed Systems',
-    description:
-      'A distributed job scheduling platform for recurring workloads, with worker heartbeats, retry handling, idempotency, job dependencies, and operational metrics.',
-    tech: ['Java 21', 'Spring Boot', 'Kafka', 'Redis', 'PostgreSQL'],
-    github: 'https://github.com/Divyansh010605/Distributed-Job-Scheduling-Platform',
-  },
-  {
-    title: 'AI-Fake-News-Detection-V2.0',
-    category: 'NLP · Explainable AI',
-    description:
-      'A news verification app that classifies articles with DeBERTa, highlights influential words, and cross-checks claims against reputable sources.',
-    tech: ['Python', 'Flask', 'DeBERTa', 'Hugging Face', 'XAI'],
-    github: 'https://github.com/Divyansh010605/AI-Fake-News-Detection-V2.0',
-  },
-];
+import { projects, profile } from '../data/portfolio';
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24 md:py-32">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+    <section id="work" className="border-b border-rule py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <div className="flex flex-col justify-between gap-4 pb-10 md:flex-row md:items-end">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-cyan-400">
-              Selected work
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+              Selected Work
             </p>
-            <h2 className="text-3xl font-bold text-white md:text-5xl">
-              Projects built to <span className="gradient-text">solve problems.</span>
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink md:text-4xl">
+              Systems &amp; Research Index
             </h2>
           </div>
+
           <a
-            href="https://github.com/Divyansh010605?tab=repositories"
+            href={`${profile.github}?tab=repositories`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-cyan-300"
+            className="w-fit border-b border-ink pb-0.5 font-mono text-xs text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            More on GitHub <ArrowUpRight size={16} />
+            All repositories on GitHub ↗
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <article
-              key={project.title}
-              className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:bg-slate-900/80 md:p-8"
+        {/* Quick index navigation */}
+        <nav
+          aria-label="Project index"
+          className="mb-10 flex flex-wrap gap-x-5 gap-y-2 border-y border-rule py-3 font-mono text-xs text-muted"
+        >
+          {projects.map((project) => (
+            <a
+              key={project.slug}
+              href={`#${project.slug}`}
+              className="transition-colors hover:text-accent"
             >
-              <div className="mb-7 flex items-start justify-between gap-4">
-                <span className="font-mono text-sm text-slate-600">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="rounded-full border border-slate-700/80 bg-slate-800/60 px-3 py-1 text-xs font-medium text-cyan-200">
-                  {project.category}
-                </span>
+              <span className="text-ink">{project.index}</span> {project.title}
+            </a>
+          ))}
+        </nav>
+
+        <div className="divide-y divide-rule border-b border-rule">
+          {projects.map((project) => (
+            <article
+              key={project.slug}
+              id={project.slug}
+              className="py-12 first:pt-2 last:pb-6"
+            >
+              {/* Entry header */}
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-accent">{project.index}</span>
+                  <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink md:text-3xl">
+                    {project.title}
+                  </h3>
+                </div>
+                <p className="font-mono text-xs text-muted">
+                  {project.category} · {project.year}
+                </p>
               </div>
 
-              <h3 className="text-xl font-bold text-white transition-colors group-hover:text-cyan-300 md:text-2xl">
-                {project.title}
-              </h3>
-              <p className="mt-3 flex-grow leading-7 text-slate-400">{project.description}</p>
+              <p className="mt-3 max-w-measure text-base leading-relaxed text-ink md:text-lg">
+                {project.summary}
+              </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-slate-700/70 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              {/* Two-column editorial breakdown */}
+              <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12">
+                <div className="space-y-5">
+                  <div>
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                      Problem
+                    </h4>
+                    <p className="mt-1.5 max-w-measure text-sm leading-relaxed text-muted md:text-[15px]">
+                      {project.problem}
+                    </p>
+                  </div>
 
-              {project.note && (
-                <p className="mt-4 text-xs leading-5 text-amber-200/70">{project.note}</p>
-              )}
+                  <div>
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                      Approach
+                    </h4>
+                    <p className="mt-1.5 max-w-measure text-sm leading-relaxed text-muted md:text-[15px]">
+                      {project.approach}
+                    </p>
+                  </div>
 
-              <div className="mt-7 border-t border-slate-800 pt-5">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
-                  aria-label={`View ${project.title} source on GitHub`}
-                >
-                  <Github size={17} />
-                  View source
-                  <ArrowUpRight size={15} className="text-slate-500" />
-                </a>
+                  {project.metrics && project.metrics.length > 0 && (
+                    <div>
+                      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                        Verified Results &amp; Scope
+                      </h4>
+                      <dl className="mt-2 divide-y divide-rule border-y border-rule">
+                        {project.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="flex flex-col gap-1 py-2 sm:flex-row sm:items-baseline sm:gap-4"
+                          >
+                            <dt className="w-32 shrink-0 font-mono text-xs text-muted">
+                              {metric.label}
+                            </dt>
+                            <dd className="text-sm text-ink">{metric.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  )}
+
+                  {project.note && (
+                    <p className="border-l-2 border-accent pl-3 font-mono text-xs text-muted">
+                      {project.note}
+                    </p>
+                  )}
+                </div>
+
+                {/* Right column: stack, links, and screenshot/diagram frame */}
+                <div className="flex flex-col justify-between gap-6">
+                  <div>
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                      Stack
+                    </h4>
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <li
+                          key={tech}
+                          className="border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-ink"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex flex-wrap gap-5 font-mono text-xs">
+                      <a
+                        href={project.links.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border-b border-ink pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+                      >
+                        Source Repository ↗
+                      </a>
+                      {project.links.demo && (
+                        <a
+                          href={project.links.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="border-b border-ink pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+                        >
+                          Live Demo ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {project.screenshot ? (
+                    <figure className="border border-rule bg-surface">
+                      <img
+                        src={project.screenshot}
+                        alt={`${project.title} — ${project.diagramTitle}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full object-cover"
+                      />
+                      <figcaption className="border-t border-rule px-3 py-2 font-mono text-[11px] text-muted">
+                        {project.diagramTitle}
+                      </figcaption>
+                    </figure>
+                  ) : (
+                    <div className="border border-dashed border-rule bg-surface/60 p-4">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                        Architecture / Visual
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-ink">
+                        {project.diagramTitle}
+                      </p>
+                      <p className="mt-2 font-mono text-[11px] text-muted">
+                        TODO: Add screenshot or diagram in public/images/
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             </article>
           ))}
