@@ -1,32 +1,30 @@
-import { profile, projects } from '../data/portfolio';
+import { profile } from '../data/portfolio';
 
 export default function Hero() {
-  const heroStats =
-    projects.find((project) => project.slug === 'advance-ris')?.highlights ?? [];
-
   return (
     <section
       id="top"
-      className="w-full overflow-x-clip border-b border-rule px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16 lg:px-14 xl:px-20"
+      className="flex min-h-[calc(100svh-4.25rem)] w-full flex-col justify-between border-b border-rule px-6 pb-10 pt-10 md:px-10 md:pb-12 md:pt-14 lg:px-14 xl:px-20"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-        {/* Left: oversized display name bleeding to the grid edge */}
-        <div className="lg:col-span-8">
-          <p className="text-sm font-medium tracking-wide text-accent">
-            {profile.role} · {profile.location}
-          </p>
+      <div>
+        <p className="text-sm font-medium tracking-wide text-accent">
+          {profile.role} · {profile.location}
+        </p>
 
-          <h1 className="mt-4 font-display text-[clamp(4rem,11vw,11rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-ink">
-            Divyansh
-            <br />
-            Khandelwal
-          </h1>
+        <h1 className="mt-5 font-display text-[clamp(3rem,12vw,13rem)] font-semibold leading-[0.88] tracking-[-0.04em] text-ink">
+          Divyansh
+          <br />
+          Khandelwal
+        </h1>
+      </div>
 
-          <p className="mt-8 max-w-measure text-[17px] leading-[1.6] text-muted md:text-[18px]">
+      <div className="mt-16 flex flex-col justify-between gap-8 pt-10 md:flex-row md:items-end">
+        <div>
+          <p className="max-w-measure text-[17px] leading-[1.6] text-muted md:text-[18px]">
             {profile.positioning}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
             <a
               href={profile.github}
               target="_blank"
@@ -62,22 +60,12 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: minimal data-driven stats column aligned to bottom */}
-        <dl className="grid grid-cols-3 divide-x divide-rule lg:col-span-4 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:divide-rule">
-          {heroStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="px-3 first:pl-0 last:pr-0 lg:px-0 lg:py-5 lg:first:pt-0 lg:last:pb-0"
-            >
-              <dd className="font-display text-2xl font-semibold tracking-tight text-accent sm:text-4xl lg:text-5xl">
-                {stat.numeral}
-              </dd>
-              <dt className="mt-1 text-xs leading-snug text-muted sm:text-sm">
-                {stat.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
+        <a
+          href="#work"
+          className="w-fit font-mono text-xs text-muted transition-colors hover:text-accent"
+        >
+          Scroll ↓
+        </a>
       </div>
     </section>
   );
