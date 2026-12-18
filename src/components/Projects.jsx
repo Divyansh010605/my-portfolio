@@ -1,161 +1,330 @@
+import { useEffect, useRef, useState } from 'react';
 import { projects, profile } from '../data/portfolio';
 
-const categoryTags = {
-  'Medical Imaging · Computer Vision': '[CV]',
-  'LLM Systems · Agentic RAG': '[LLM]',
-  'NLP · Explainable AI': '[NLP]',
-  'Backend · Distributed Systems': '[SYS]',
-};
-
 export default function Projects() {
+  const [hoveredProject, setHoveredProject] = useState(null);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const [selectedSlug, setSelectedSlug] = useState(null);
+  const caseStudyRef = useRef(null);
+  const showcaseRefs = useRef([]);
+
+  const activeProject = projects.find((p) => p.slug === selectedSlug) || null;
+
+  useEffect(() => {
+    const elements = showcaseRefs.current.filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [selectedSlug]);
+
+  const handleSelectProject = (slug) => {
+    setSelectedSlug(slug);
+    setHoveredProject(null);
+    requestAnimationFrame(() => {
+      caseStudyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const handleRowMouseMove = (event) => {
+    setCursorPos({ x: event.clientX, y: event.clientY });
+  };
+
   return (
-    <section id="work" className="border-b border-rule">
-      {/* Section header bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-rule px-5 py-8 md:flex-row md:items-end md:px-8">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-            [01] SELECTED_WORK
-          </p>
-          <h2 className="mt-2 font-mono text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl">
-            Engineering &amp; Research Index
+    <section
+      id="work"
+      className="w-full border-b border-rule px-6 py-20 md:px-10 md:py-28 lg:px-14 xl:px-20"
+    >
+      {/* Section header */}
+      <div className="grid grid-cols-1 gap-6 pb-12 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <p className="text-sm font-medium text-accent">Selected Work</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">
+            Projects &amp; Case Studies
           </h2>
         </div>
-
-        <a
-          href={`${profile.github}?tab=repositories`}
-          target="_blank"
-          rel="noreferrer"
-          className="w-fit border-b border-rule pb-0.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
-        >
-          ALL_REPOSITORIES ↗
-        </a>
+        <div className="md:col-span-4 md:text-right">
+          <a
+            href={`${profile.github}?tab=repositories`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block border-b border-rule pb-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+          >
+            All repositories on GitHub ↗
+          </a>
+        </div>
       </div>
 
-      {/* Dense ruled index table */}
-      <div className="hidden border-b border-rule bg-surface px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted md:grid md:grid-cols-[56px_1.2fr_1.3fr_90px_90px] md:items-center md:gap-4 md:px-8">
-        <span>IDX</span>
-        <span>PROJECT</span>
-        <span>STACK</span>
-        <span>YEAR</span>
-        <span className="text-right">SOURCE</span>
-      </div>
-
-      <div className="divide-y divide-rule">
+      {/* Index list with cursor-following hover preview */}
+      <div className="border-t border-rule" onMouseLeave={() => setHoveredProject(null)}>
         {projects.map((project) => {
-          const tag = categoryTags[project.category] || '[ENG]';
+          const isSelected = selectedSlug === project.slug;
+          return (
+            <button
+              key={project.slug}
+              type="button"
+              onClick={() => handleSelectProject(project.slug)}
+              onMouseEnter={() => setHoveredProject(project)}
+              onMouseMove={handleRowMouseMove}
+              className={`group grid w-full grid-cols-12 items-baseline gap-4 border-b border-rule py-5 text-left transition-colors hover:bg-surface/60 ${
+                isSelected ? 'bg-surface/70' : ''
+              }`}
+            >
+              <span className="col-span-2 font-mono text-xs text-muted sm:col-span-1">
+                {project.index}
+              </span>
+
+              <span className="col-span-10 font-display text-xl font-medium tracking-tight text-ink transition-colors group-hover:text-accent sm:col-span-5 md:text-2xl">
+                {project.title}
+              </span>
+
+              <span className="col-span-8 col-start-3 text-sm text-muted sm:col-span-4 sm:col-start-auto">
+                {project.category}
+              </span>
+
+              <span className="col-span-4 text-right font-mono text-xs text-muted sm:col-span-2">
+                {project.year}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Floating cursor-following preview image (desktop pointer only) */}
+      {hoveredProject && hoveredProject.screenshot && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 hidden w-80 border border-rule bg-surface shadow-2xl lg:block"
+          style={{
+            left: `${Math.min(cursorPos.x + 24, (typeof window !== 'undefined' ? window.innerWidth : 1280) - 340)}px`,
+            top: `${Math.max(cursorPos.y - 110, 20)}px`,
+          }}
+        >
+          <img
+            src={hoveredProject.screenshot}
+            alt=""
+            className="aspect-[16/10] w-full object-cover"
+          />
+          <div className="border-t border-rule px-3 py-2 font-mono text-[11px] text-muted">
+            Click to open case study →
+          </div>
+        </div>
+      )}
+
+      {/* Case Study view when a project row is clicked */}
+      {activeProject && (
+        <div
+          ref={caseStudyRef}
+          className="mt-14 scroll-mt-24 border border-rule bg-surface p-6 md:p-10 lg:p-14"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-6">
+            <div>
+              <p className="font-mono text-xs text-accent">
+                Case Study {activeProject.index} · {activeProject.year}
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                {activeProject.title}
+              </h3>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSelectedSlug(null)}
+              className="border border-rule px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Close case study
+            </button>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="space-y-8 lg:col-span-6">
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Problem
+                </h4>
+                <p className="mt-2 max-w-measure text-[17px] leading-[1.6] text-ink">
+                  {activeProject.problem}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Approach
+                </h4>
+                <p className="mt-2 max-w-measure text-[17px] leading-[1.6] text-muted">
+                  {activeProject.approach}
+                </p>
+              </div>
+
+              {activeProject.metrics && activeProject.metrics.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    Results &amp; Scope
+                  </h4>
+                  <dl className="mt-3 divide-y divide-rule border-y border-rule">
+                    {activeProject.metrics.map((metric) => (
+                      <div key={metric.label} className="py-3">
+                        <dt className="font-mono text-xs text-muted">{metric.label}</dt>
+                        <dd className="mt-1 text-sm text-ink">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Stack
+                </h4>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {activeProject.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="border border-rule bg-bg px-2.5 py-1 font-mono text-xs text-ink"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap gap-6 pt-2 text-sm font-medium">
+                <a
+                  href={activeProject.links.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-b border-accent pb-0.5 text-accent transition-colors hover:text-ink"
+                >
+                  View source repository ↗
+                </a>
+                {activeProject.links.demo && (
+                  <a
+                    href={activeProject.links.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-b border-rule pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Live demo ↗
+                  </a>
+                )}
+              </div>
+
+              {activeProject.note && (
+                <p className="border-l-2 border-accent pl-3 text-xs text-muted">
+                  {activeProject.note}
+                </p>
+              )}
+            </div>
+
+            <div className="lg:col-span-6">
+              {activeProject.screenshot && (
+                <figure className="border border-rule bg-bg">
+                  <img
+                    src={activeProject.screenshot}
+                    alt={`${activeProject.title} — ${activeProject.diagramTitle}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full object-cover"
+                  />
+                  <figcaption className="border-t border-rule px-4 py-2.5 font-mono text-xs text-muted">
+                    {activeProject.diagramTitle}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Image-led asymmetric showcase */}
+      <div className="mt-20 space-y-24">
+        {projects.map((project, idx) => {
+          const isEven = idx % 2 === 0;
 
           return (
-            <article key={project.slug} id={project.slug} className="group">
-              {/* Ruled summary row */}
-              <div className="grid gap-3 bg-surface/30 px-5 py-4 transition-colors group-hover:bg-surface md:grid-cols-[56px_1.2fr_1.3fr_90px_90px] md:items-center md:gap-4 md:px-8">
-                <span className="font-mono text-xs text-accent">{project.index}</span>
+            <article
+              key={project.slug}
+              ref={(el) => {
+                showcaseRefs.current[idx] = el;
+              }}
+              className="reveal-section grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
+            >
+              <div className={isEven ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-2'}>
+                <button
+                  type="button"
+                  onClick={() => handleSelectProject(project.slug)}
+                  className="group block w-full overflow-hidden border border-rule bg-surface text-left transition-colors hover:border-accent"
+                  aria-label={`Open case study for ${project.title}`}
+                >
+                  <img
+                    src={project.screenshot}
+                    alt={`${project.title} — ${project.diagramTitle}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                </button>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-mono text-base font-semibold text-ink md:text-lg">
-                    {project.title}
-                  </h3>
-                  <span className="border border-rule bg-bg px-1.5 py-0.5 font-mono text-[11px] text-accent">
-                    {tag}
-                  </span>
+              <div className={isEven ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-1'}>
+                <div className="flex items-center gap-3 font-mono text-xs text-muted">
+                  <span>{project.index}</span>
+                  <span>·</span>
+                  <span>{project.year}</span>
                 </div>
 
-                <p className="font-mono text-xs text-muted">
-                  {project.stack.join(' · ')}
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                  {project.title}
+                </h3>
+
+                <p className="mt-3 max-w-measure text-[17px] leading-[1.6] text-muted">
+                  {project.summary}
                 </p>
 
-                <span className="font-mono text-xs text-muted">[{project.year}]</span>
+                {/* Metrics as large numerals with small labels */}
+                {project.highlights && (
+                  <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-rule py-5 sm:grid-cols-3">
+                    {project.highlights.map((item) => (
+                      <div key={item.label}>
+                        <dd className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                          {item.numeral}
+                        </dd>
+                        <dt className="mt-1 text-xs leading-snug text-muted">
+                          {item.label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+                )}
 
-                <div className="flex gap-4 font-mono text-xs md:justify-end">
+                <div className="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectProject(project.slug)}
+                    className="border-b border-accent pb-0.5 text-accent transition-colors hover:text-ink"
+                  >
+                    Read case study
+                  </button>
                   <a
                     href={project.links.repo}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="border-b border-rule pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
                   >
-                    REPO ↗
+                    Source ↗
                   </a>
-                  {project.links.demo && (
-                    <a
-                      href={project.links.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                    >
-                      DEMO ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Technical breakdown grid */}
-              <div className="grid border-t border-rule lg:grid-cols-[1.35fr_0.65fr]">
-                <div className="space-y-5 px-5 py-6 md:px-8">
-                  <p className="max-w-measure text-sm leading-relaxed text-ink md:text-base">
-                    {project.summary}
-                  </p>
-
-                  <div className="grid gap-5 border-t border-rule pt-5 sm:grid-cols-2">
-                    <div>
-                      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                        // PROBLEM
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {project.problem}
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                        // APPROACH
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {project.approach}
-                      </p>
-                    </div>
-                  </div>
-
-                  {project.note && (
-                    <p className="border-l-2 border-accent pl-3 font-mono text-xs text-muted">
-                      {project.note}
-                    </p>
-                  )}
-                </div>
-
-                {/* Right column: metrics & optional screenshot */}
-                <div className="border-t border-rule bg-surface/20 px-5 py-6 md:px-8 lg:border-l lg:border-t-0">
-                  {project.metrics && project.metrics.length > 0 && (
-                    <div>
-                      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                        // VERIFIED_METRICS
-                      </h4>
-                      <dl className="mt-2 divide-y divide-rule border-y border-rule">
-                        {project.metrics.map((metric) => (
-                          <div key={metric.label} className="py-2.5">
-                            <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-                              {metric.label}
-                            </dt>
-                            <dd className="mt-0.5 font-mono text-xs text-ink">
-                              {metric.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                  )}
-
-                  {project.screenshot && (
-                    <figure className="mt-5 border border-rule bg-surface">
-                      <img
-                        src={project.screenshot}
-                        alt={`${project.title} — ${project.diagramTitle}`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full object-cover"
-                      />
-                      <figcaption className="border-t border-rule px-3 py-2 font-mono text-[11px] text-muted">
-                        FIG: {project.diagramTitle}
-                      </figcaption>
-                    </figure>
-                  )}
                 </div>
               </div>
             </article>

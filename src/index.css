@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0a0a0b;
-  --surface: #121215;
-  --ink: #ededef;
-  --muted: #94949e;
-  --rule: #232329;
-  --accent: #b6ff3b;
-  --accent-ink: #0a0a0b;
+  --bg: #0b0d10;
+  --surface: #12151b;
+  --ink: #f1f3f5;
+  --muted: #9ca3af;
+  --rule: #222630;
+  --accent: #38bdf8;
+  --accent-ink: #0b0d10;
 }
 
 @layer base {
@@ -20,19 +20,10 @@
     color-scheme: dark;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
   body {
     @apply bg-bg font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
@@ -44,7 +35,72 @@
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 0px;
+    outline-offset: 3px;
+  }
+}
+
+/* Animated Grad-CAM heatmap overlay for Hero X-ray visual */
+@keyframes gradcamPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.gradcam-overlay {
+  animation: gradcamPulse 6s ease-in-out infinite;
+}
+
+.scan-line {
+  animation: scanSweep 5.5s linear infinite;
+}
+
+/* Scroll-linked reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gradcam-overlay,
+  .scan-line {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

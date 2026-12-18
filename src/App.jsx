@@ -8,9 +8,9 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-bg text-ink">
+    <div className="min-h-screen w-full bg-bg text-ink">
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-6xl border-x border-rule">
+      <main id="main-content" className="w-full">
         <Hero />
         <Projects />
         <About />

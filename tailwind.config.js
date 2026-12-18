@@ -16,16 +16,12 @@ export default {
         'accent-ink': 'var(--accent-ink)',
       },
       fontFamily: {
+        display: ['"Space Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        sans: ['"Space Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
-      },
-      borderRadius: {
-        none: '0px',
-        DEFAULT: '0px',
-        sm: '2px',
       },
       maxWidth: {
-        measure: '66ch',
+        measure: '65ch',
       },
     },
   },

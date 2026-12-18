@@ -2,44 +2,51 @@ import { about } from '../data/portfolio';
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-rule">
-      <div className="grid lg:grid-cols-[1fr_1fr]">
-        <div className="px-5 py-12 md:px-8 md:py-16">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-            [02] ABOUT
-          </p>
-          <h2 className="mt-2 font-mono text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink md:text-3xl">
+    <section
+      id="about"
+      className="w-full border-b border-rule px-6 py-20 md:px-10 md:py-28 lg:px-14 xl:px-20"
+    >
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <p className="text-sm font-medium text-accent">About</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-ink md:text-4xl lg:text-5xl">
             {about.heading}
           </h2>
+        </div>
 
-          <div className="mt-6 space-y-4">
+        <div className="space-y-10 lg:col-span-6 lg:col-start-7">
+          <div className="space-y-5">
             {about.paragraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="max-w-measure text-sm leading-relaxed text-muted md:text-base"
+                className="max-w-measure text-[17px] leading-[1.6] text-muted md:text-[18px]"
               >
                 {paragraph}
               </p>
             ))}
           </div>
-        </div>
 
-        <div className="border-t border-rule bg-surface/25 px-5 py-12 md:px-8 md:py-16 lg:border-l lg:border-t-0">
-          <h3 className="border-b border-rule pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            // EDUCATION
-          </h3>
-          <ul className="divide-y divide-rule border-b border-rule">
-            {about.education.map((edu) => (
-              <li key={edu.title} className="py-5">
-                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                  <p className="font-mono text-sm font-semibold text-ink">{edu.title}</p>
-                  <span className="font-mono text-xs text-accent">[{edu.period}]</span>
+          <div className="border-t border-rule pt-8">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+              Education
+            </h3>
+            <div className="mt-4 space-y-6">
+              {about.education.map((edu) => (
+                <div key={edu.title}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-display text-lg font-medium text-ink">
+                      {edu.title}
+                    </p>
+                    <span className="font-mono text-xs text-muted">{edu.period}</span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-accent">{edu.org}</p>
+                  <p className="mt-2 max-w-measure text-base leading-[1.6] text-muted">
+                    {edu.detail}
+                  </p>
                 </div>
-                <p className="mt-1 font-mono text-xs text-ink">{edu.org}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{edu.detail}</p>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

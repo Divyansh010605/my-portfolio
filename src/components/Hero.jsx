@@ -2,47 +2,47 @@ import { profile } from '../data/portfolio';
 
 export default function Hero() {
   return (
-    <section id="top" className="border-b border-rule">
-      <div className="grid lg:grid-cols-[1.4fr_0.6fr]">
-        {/* Left primary column */}
-        <div className="px-5 py-14 md:px-8 md:py-20">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-            <span className="border border-accent px-1.5 py-0.5 text-accent">
-              [AI/ML]
-            </span>
-            <span>{profile.role.toUpperCase()}</span>
-            <span className="text-rule">/</span>
-            <span>{profile.location.toUpperCase()}</span>
-          </div>
+    <section
+      id="top"
+      className="w-full overflow-x-clip border-b border-rule px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16 lg:px-14 xl:px-20"
+    >
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+        {/* Left: oversized display name bleeding to the grid edge */}
+        <div className="lg:col-span-8">
+          <p className="text-sm font-medium tracking-wide text-accent">
+            {profile.role} · {profile.location}
+          </p>
 
-          <h1 className="mt-6 font-mono text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl md:text-[3.25rem]">
-            {profile.name}
+          <h1 className="mt-4 font-display text-[clamp(4rem,11vw,11rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-ink">
+            Divyansh
+            <br />
+            Khandelwal
           </h1>
 
-          <p className="mt-5 max-w-measure text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-8 max-w-measure text-[17px] leading-[1.6] text-muted md:text-[18px]">
             {profile.positioning}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs">
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="border border-rule bg-surface px-3.5 py-2 text-ink transition-colors hover:border-accent hover:text-accent"
+              className="border-b border-rule pb-1 text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              GITHUB ↗
+              GitHub ↗
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="border border-rule bg-surface px-3.5 py-2 text-ink transition-colors hover:border-accent hover:text-accent"
+              className="border-b border-rule pb-1 text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              LINKEDIN ↗
+              LinkedIn ↗
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="border border-rule bg-surface px-3.5 py-2 text-ink transition-colors hover:border-accent hover:text-accent"
+              className="border-b border-rule pb-1 text-ink transition-colors hover:border-accent hover:text-accent"
             >
               {profile.email}
             </a>
@@ -51,33 +51,58 @@ export default function Hero() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="border border-accent bg-accent px-3.5 py-2 font-semibold text-accent-ink transition-colors hover:bg-transparent hover:text-accent"
+                className="border border-accent bg-accent px-4 py-1.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-transparent hover:text-accent"
               >
-                RESUME.PDF ↗
+                Resume (PDF) ↗
               </a>
             )}
           </div>
         </div>
 
-        {/* Right telemetry / spec column */}
-        <aside
-          aria-label="System specification"
-          className="border-t border-rule bg-surface/50 px-5 py-8 md:px-8 lg:border-l lg:border-t-0 lg:py-20"
-        >
-          <p className="border-b border-rule pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-            [SYS.SPEC]
-          </p>
-          <dl className="divide-y divide-rule border-b border-rule">
-            {profile.indexMeta.map((item) => (
-              <div key={item.label} className="py-3">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                  {item.label}
-                </dt>
-                <dd className="mt-1 font-mono text-xs text-ink">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+        {/* Right: Chest X-ray visual with animated Grad-CAM heatmap overlay */}
+        <div className="lg:col-span-4">
+          <figure className="relative overflow-hidden border border-rule bg-surface">
+            <div className="relative aspect-[5/6] w-full overflow-hidden">
+              <img
+                src="/images/chest-xray-placeholder.svg"
+                alt="Chest radiograph placeholder with animated Grad-CAM attention heatmap overlay"
+                className="h-full w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+
+              {/* Animated Grad-CAM heatmap overlay */}
+              <div
+                aria-hidden="true"
+                className="gradcam-overlay pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at 63% 44%, rgba(239, 68, 68, 0.56) 0%, rgba(245, 158, 11, 0.36) 22%, rgba(56, 189, 248, 0.16) 44%, transparent 66%), radial-gradient(circle at 36% 58%, rgba(245, 158, 11, 0.28) 0%, rgba(56, 189, 248, 0.12) 28%, transparent 52%)',
+                  mixBlendMode: 'screen',
+                }}
+              />
+
+              {/* Subtle vertical scan sweep */}
+              <div
+                aria-hidden="true"
+                className="scan-line pointer-events-none absolute inset-x-0 top-0 h-16"
+                style={{
+                  background:
+                    'linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.24), transparent)',
+                }}
+              />
+            </div>
+
+            <figcaption className="flex items-center justify-between border-t border-rule px-4 py-2.5">
+              <span className="text-xs font-medium text-ink">
+                LayerCAM / Grad-CAM Attribution
+              </span>
+              <span className="font-mono text-[11px] text-muted">
+                Placeholder · replace in /public/images/
+              </span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
