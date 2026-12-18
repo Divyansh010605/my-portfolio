@@ -152,7 +152,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  {project.screenshot ? (
+                  {project.screenshot && (
                     <figure className="border border-rule bg-surface">
                       <img
                         src={project.screenshot}
@@ -165,18 +165,6 @@ export default function Projects() {
                         {project.diagramTitle}
                       </figcaption>
                     </figure>
-                  ) : (
-                    <div className="border border-dashed border-rule bg-surface/60 p-4">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                        Architecture / Visual
-                      </p>
-                      <p className="mt-1 text-sm font-medium text-ink">
-                        {project.diagramTitle}
-                      </p>
-                      <p className="mt-2 font-mono text-[11px] text-muted">
-                        TODO: Add screenshot or diagram in public/images/
-                      </p>
-                    </div>
                   )}
                 </div>
               </div>

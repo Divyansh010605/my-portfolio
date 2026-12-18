@@ -8,7 +8,6 @@ export const profile = {
   email: 'divyanshkhandelwal0001@gmail.com',
   github: 'https://github.com/Divyansh010605',
   linkedin: 'https://www.linkedin.com/in/divyansh-khandelwal-b208a82a1',
-  // TODO: Place your resume PDF at public/resume.pdf and update this path to '/resume.pdf'
   resumeUrl: null,
   siteUrl: 'https://my-portfolio-alpha-one-91.vercel.app',
   indexMeta: [
@@ -41,7 +40,6 @@ export const projects = [
       repo: 'https://github.com/Divyansh010605/Advance-RIS',
       demo: null,
     },
-    // TODO: Add screenshot at public/images/advance-ris.webp
     screenshot: null,
     diagramTitle: 'Tri-Model Consensus + LayerCAM Pipeline',
     note: 'Research and education platform (NU401) — not intended for clinical diagnosis.',
@@ -62,13 +60,11 @@ export const projects = [
     metrics: [
       { label: 'Agents', value: '9 specialized agents with offline deterministic fallback' },
       { label: 'Observability', value: 'Prometheus /metrics + Grafana dashboards + audit logs' },
-      // TODO: Add retrieval precision / RAGAS evaluation benchmark numbers once measured
     ],
     links: {
       repo: 'https://github.com/Divyansh010605/RAGFlow_Enterprise_AI',
       demo: null,
     },
-    // TODO: Add screenshot at public/images/ragflow.webp
     screenshot: null,
     diagramTitle: '9-Agent Hybrid Retrieval Architecture',
     note: null,
@@ -88,13 +84,11 @@ export const projects = [
     stack: ['Python', 'DeBERTa v3', 'Hugging Face', 'Flask', 'XAI'],
     metrics: [
       { label: 'Backbone', value: 'microsoft/deberta-v3-base (3 epochs, FP16)' },
-      // TODO: Add held-out test accuracy / F1 score from evaluation logs
     ],
     links: {
       repo: 'https://github.com/Divyansh010605/AI-Fake-News-Detection-V2.0',
       demo: null,
     },
-    // TODO: Add screenshot at public/images/veritas-ai.webp
     screenshot: null,
     diagramTitle: 'DeBERTa v3 + Token Attribution Flow',
     note: null,
@@ -114,13 +108,11 @@ export const projects = [
     stack: ['Java 21', 'Spring Boot', 'Kafka', 'Redis', 'PostgreSQL', 'Docker'],
     metrics: [
       { label: 'Deployment', value: 'Multi-stage Docker builds + Kubernetes manifests' },
-      // TODO: Add throughput / p99 scheduling latency benchmark if load-tested
     ],
     links: {
       repo: 'https://github.com/Divyansh010605/Distributed-Job-Scheduling-Platform',
       demo: null,
     },
-    // TODO: Add screenshot or Grafana dashboard capture at public/images/taskforge.webp
     screenshot: null,
     diagramTitle: 'PostgreSQL + Kafka + Worker Fleet Topology',
     note: null,

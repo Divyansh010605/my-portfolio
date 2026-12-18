@@ -40,7 +40,7 @@ export default function Hero() {
             >
               {profile.email}
             </a>
-            {profile.resumeUrl ? (
+            {profile.resumeUrl && (
               <a
                 href={profile.resumeUrl}
                 target="_blank"
@@ -49,13 +49,6 @@ export default function Hero() {
               >
                 Resume (PDF) ↗
               </a>
-            ) : (
-              <span
-                className="border border-rule bg-surface px-3 py-1 font-mono text-xs text-muted"
-                title="TODO: Add public/resume.pdf and set profile.resumeUrl in src/data/portfolio.js"
-              >
-                Resume (TODO: PDF)
-              </span>
             )}
           </div>
         </div>
