@@ -1,62 +1,77 @@
-import {
-  FiArrowDown as ArrowDown,
-  FiArrowUpRight as ArrowUpRight,
-  FiGithub as Github,
-  FiTerminal as Terminal,
-} from 'react-icons/fi';
+import { profile } from '../data/portfolio';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-16 pt-28">
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-cyan-500/[0.08] blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-violet-500/[0.08] blur-[100px]" />
+    <section id="top" className="border-b border-rule py-16 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 md:px-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-16">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+            {profile.role} · {profile.location}
+          </p>
 
-      <div className="container relative z-10 mx-auto flex flex-col items-center text-center">
-        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-4 py-2 text-sm text-slate-300 shadow-lg shadow-black/10">
-          <Terminal size={15} className="text-cyan-400" />
-          <span>AI/ML Engineer <span className="mx-1.5 text-slate-600">·</span> India</span>
+          <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl md:text-6xl">
+            {profile.name}
+          </h1>
+
+          <p className="mt-6 max-w-measure text-lg leading-relaxed text-muted md:text-xl">
+            {profile.positioning}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="border-b border-ink pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="border-b border-ink pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="border-b border-ink pb-0.5 text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              {profile.email}
+            </a>
+            {profile.resumeUrl ? (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="border border-ink bg-ink px-3.5 py-1.5 font-mono text-xs text-paper transition-colors hover:border-accent hover:bg-accent"
+              >
+                Resume (PDF) ↗
+              </a>
+            ) : (
+              <span
+                className="border border-rule bg-surface px-3 py-1 font-mono text-xs text-muted"
+                title="TODO: Add public/resume.pdf and set profile.resumeUrl in src/data/portfolio.js"
+              >
+                Resume (TODO: PDF)
+              </span>
+            )}
+          </div>
         </div>
 
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-cyan-300/80">
-          Generative AI · Intelligent Systems · Full-stack
-        </p>
-
-        <h1 className="max-w-5xl text-5xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl md:text-7xl">
-          Hi, I&apos;m <span className="gradient-text">Divyansh Khandelwal.</span>
-        </h1>
-
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400 md:text-xl">
-          I build practical AI products—from agentic RAG and computer vision to the
-          reliable backend systems that bring them to life.
-        </p>
-
-        <div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
-          <a
-            href="#projects"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3.5 font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-300 sm:w-auto"
-          >
-            Explore my work
-            <ArrowDown size={18} className="transition-transform group-hover:translate-y-0.5" />
-          </a>
-          <a
-            href="https://github.com/Divyansh010605"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/60 px-6 py-3.5 font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 sm:w-auto"
-          >
-            <Github size={18} />
-            GitHub profile
-            <ArrowUpRight size={16} className="text-slate-500" />
-          </a>
-        </div>
-
-        <a
-          href="#projects"
-          aria-label="Scroll to featured projects"
-          className="mt-20 hidden h-10 w-6 items-start justify-center rounded-full border border-slate-700 p-1.5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-400 md:flex"
-        >
-          <span className="h-2 w-1 rounded-full bg-current" />
-        </a>
+        <aside aria-label="Profile index" className="border-t border-rule pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <dl className="divide-y divide-rule border-b border-rule">
+            {profile.indexMeta.map((item) => (
+              <div key={item.label} className="py-3 first:pt-0">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  {item.label}
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-ink">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );
