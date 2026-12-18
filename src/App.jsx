@@ -2,17 +2,19 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import About from './components/About';
+import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="bg-[#0f172a] min-h-screen text-slate-200">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Projects />
         <About />
+        <Skills />
         <Contact />
       </main>
       <Footer />

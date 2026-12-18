@@ -1,19 +1,13 @@
+import { profile } from '../data/portfolio';
+
 export default function Footer() {
   const year = new Date().getFullYear();
-  
+
   return (
-    <footer className="py-8 border-t border-slate-800 bg-slate-950/50">
-      <div className="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
-        <p className="text-slate-400 text-sm mb-4 md:mb-0">
-          © {year} Divyansh Khandelwal. All rights reserved.
-        </p>
-        
-        <p className="text-slate-500 text-sm flex items-center">
-          Built with 
-          <span className="text-cyan-400 mx-1">React</span> 
-          & 
-          <span className="text-cyan-400 mx-1">Tailwind CSS</span>
-        </p>
+    <footer className="border-t border-rule bg-paper py-8">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 font-mono text-xs text-muted sm:flex-row sm:items-center md:px-10">
+        <p>© {year} {profile.name}</p>
+        <p>React · Vite · Tailwind CSS · MIT License</p>
       </div>
     </footer>
   );
