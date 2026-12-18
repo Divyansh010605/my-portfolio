@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-portfolio-alpha-one-91.vercel.app/sitemap.xml

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6" /><stop offset="100%" stop-color="#8B5CF6" /></linearGradient></defs><rect width="100" height="100" rx="25" fill="url(#gradient)"/><path d="M35 35L20 50L35 65M65 35L80 50L65 65M45 75L55 25" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DK monogram">
+  <rect width="64" height="64" rx="8" fill="#171614" />
+  <rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#9A3412" stroke-width="1.5" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Georgia, serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="-1"
+    fill="#F7F5F0"
+  >DK</text>
+</svg>
