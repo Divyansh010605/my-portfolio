@@ -8,7 +8,7 @@ export const profile = {
   email: 'divyanshkhandelwal0001@gmail.com',
   github: 'https://github.com/Divyansh010605',
   linkedin: 'https://www.linkedin.com/in/divyansh-khandelwal-b208a82a1',
-  resumeUrl: null,
+  resumeUrl: '/resume.pdf',
   siteUrl: 'https://my-portfolio-alpha-one-91.vercel.app',
   indexMeta: [
     { label: 'Focus', value: 'Medical Imaging · Agentic RAG · Systems' },
