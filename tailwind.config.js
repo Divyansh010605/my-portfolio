@@ -7,21 +7,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: 'var(--bg)',
+        bg: 'var(--bg)',
         surface: 'var(--surface)',
         ink: 'var(--ink)',
         muted: 'var(--muted)',
         rule: 'var(--rule)',
         accent: 'var(--accent)',
-        'accent-hover': 'var(--accent-hover)',
+        'accent-ink': 'var(--accent-ink)',
       },
       fontFamily: {
-        serif: ['"Newsreader Variable"', 'Georgia', 'Cambria', 'serif'],
-        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Space Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      borderRadius: {
+        none: '0px',
+        DEFAULT: '0px',
+        sm: '2px',
       },
       maxWidth: {
-        measure: '65ch',
+        measure: '66ch',
       },
     },
   },

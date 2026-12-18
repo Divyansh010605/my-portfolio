@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: #F7F5F0;
-  --surface: #EFECE6;
-  --ink: #171614;
-  --muted: #57534E;
-  --rule: #DED8CE;
-  --accent: #9A3412;
-  --accent-hover: #7C2D12;
+  --bg: #0a0a0b;
+  --surface: #121215;
+  --ink: #ededef;
+  --muted: #94949e;
+  --rule: #232329;
+  --accent: #b6ff3b;
+  --accent-ink: #0a0a0b;
 }
 
 @layer base {
@@ -17,6 +17,7 @@
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--ink);
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,19 +32,19 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-bg font-sans text-ink antialiased;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
   ::selection {
-    background-color: rgba(154, 52, 18, 0.16);
-    color: var(--ink);
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 2px;
+    border-radius: 0px;
   }
 }

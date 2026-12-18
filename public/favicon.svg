@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DK monogram">
-  <rect width="64" height="64" rx="8" fill="#171614" />
-  <rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#9A3412" stroke-width="1.5" />
+  <rect width="64" height="64" fill="#0a0a0b" />
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#b6ff3b" stroke-width="2" />
   <text
     x="32"
-    y="41"
+    y="40"
     text-anchor="middle"
-    font-family="Georgia, serif"
-    font-size="26"
+    font-family="monospace"
+    font-size="24"
     font-weight="700"
     letter-spacing="-1"
-    fill="#F7F5F0"
+    fill="#ededef"
   >DK</text>
 </svg>
