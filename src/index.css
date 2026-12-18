@@ -31,8 +31,13 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased selection:bg-accent/15 selection:text-ink;
+    @apply bg-paper font-sans text-ink antialiased;
     font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background-color: rgba(154, 52, 18, 0.16);
+    color: var(--ink);
   }
 
   a:focus-visible,
