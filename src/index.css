@@ -39,40 +39,6 @@
   }
 }
 
-/* Animated Grad-CAM heatmap overlay for Hero X-ray visual */
-@keyframes gradcamPulse {
-  0%, 100% {
-    opacity: 0.72;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.96;
-    transform: scale(1.03);
-  }
-}
-
-@keyframes scanSweep {
-  0% {
-    transform: translateY(-10%);
-    opacity: 0;
-  }
-  15%, 85% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-}
-
-.gradcam-overlay {
-  animation: gradcamPulse 6s ease-in-out infinite;
-}
-
-.scan-line {
-  animation: scanSweep 5.5s linear infinite;
-}
-
 /* Scroll-linked reveal */
 .reveal-section {
   opacity: 0;
@@ -88,10 +54,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .gradcam-overlay,
-  .scan-line {
-    animation: none !important;
   }
   .reveal-section {
     opacity: 1 !important;

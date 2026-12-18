@@ -248,8 +248,8 @@ export default function Projects() {
         </div>
       )}
 
-      {/* Image-led asymmetric showcase */}
-      <div className="mt-20 space-y-24">
+      {/* Showcase */}
+      <div className="mt-20 space-y-20">
         {projects.map((project, idx) => {
           const isEven = idx % 2 === 0;
 
@@ -259,57 +259,35 @@ export default function Projects() {
               ref={(el) => {
                 showcaseRefs.current[idx] = el;
               }}
-              className="reveal-section grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
+              className="reveal-section grid grid-cols-1 items-start gap-10 border-t border-rule pt-12 lg:grid-cols-12 lg:gap-12"
             >
               <div className={isEven ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-2'}>
-                <button
-                  type="button"
-                  onClick={() => handleSelectProject(project.slug)}
-                  className="group block w-full overflow-hidden border border-rule bg-surface text-left transition-colors hover:border-accent"
-                  aria-label={`Open case study for ${project.title}`}
-                >
-                  <img
-                    src={project.screenshot}
-                    alt={`${project.title} — ${project.diagramTitle}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                </button>
-              </div>
-
-              <div className={isEven ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-1'}>
                 <div className="flex items-center gap-3 font-mono text-xs text-muted">
                   <span>{project.index}</span>
                   <span>·</span>
                   <span>{project.year}</span>
                 </div>
 
-                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink md:text-4xl">
                   {project.title}
                 </h3>
 
-                <p className="mt-3 max-w-measure text-[17px] leading-[1.6] text-muted">
+                <p className="mt-4 max-w-measure text-[17px] leading-[1.6] text-muted">
                   {project.summary}
                 </p>
 
-                {/* Metrics as large numerals with small labels */}
-                {project.highlights && (
-                  <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-rule py-5 sm:grid-cols-3">
-                    {project.highlights.map((item) => (
-                      <div key={item.label}>
-                        <dd className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                          {item.numeral}
-                        </dd>
-                        <dt className="mt-1 text-xs leading-snug text-muted">
-                          {item.label}
-                        </dt>
-                      </div>
-                    ))}
-                  </dl>
-                )}
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="border border-rule px-2.5 py-1 font-mono text-xs text-muted"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
 
-                <div className="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
+                <div className="mt-7 flex flex-wrap items-center gap-6 text-sm font-medium">
                   <button
                     type="button"
                     onClick={() => handleSelectProject(project.slug)}
@@ -326,6 +304,40 @@ export default function Projects() {
                     Source ↗
                   </a>
                 </div>
+              </div>
+
+              <div className={isEven ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-1'}>
+                {project.screenshot && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectProject(project.slug)}
+                    className="group mb-6 block w-full overflow-hidden border border-rule bg-surface text-left transition-colors hover:border-accent"
+                    aria-label={`Open case study for ${project.title}`}
+                  >
+                    <img
+                      src={project.screenshot}
+                      alt={`${project.title} — ${project.diagramTitle}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                    />
+                  </button>
+                )}
+
+                {project.highlights && (
+                  <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+                    {project.highlights.map((item) => (
+                      <div key={item.label} className="border-t border-rule pt-3">
+                        <dd className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                          {item.numeral}
+                        </dd>
+                        <dt className="mt-1 text-xs leading-snug text-muted">
+                          {item.label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             </article>
           );

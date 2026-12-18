@@ -40,11 +40,11 @@ export const projects = [
       repo: 'https://github.com/Divyansh010605/Advance-RIS',
       demo: null,
     },
-    screenshot: '/images/advance-ris-placeholder.svg',
+    screenshot: null,
     highlights: [
-      { numeral: '439k+', label: 'Frontal radiographs' },
-      { numeral: '0.96', label: 'DenseNet-121 AUROC' },
-      { numeral: '95.2%', label: 'Classification accuracy' },
+      { numeral: '439,000+', label: 'radiographs' },
+      { numeral: '0.96', label: 'macro AUROC' },
+      { numeral: '14', label: 'thoracic pathologies' },
     ],
     diagramTitle: 'Tri-Model Consensus + LayerCAM Pipeline',
     note: 'Research and education platform (NU401) — not intended for clinical diagnosis.',
@@ -70,7 +70,7 @@ export const projects = [
       repo: 'https://github.com/Divyansh010605/RAGFlow_Enterprise_AI',
       demo: null,
     },
-    screenshot: '/images/ragflow-placeholder.svg',
+    screenshot: null,
     highlights: [
       { numeral: '9', label: 'Specialized AI agents' },
       { numeral: '3', label: 'Retrieval stores (Vector, SQL, Graph)' },
@@ -98,7 +98,7 @@ export const projects = [
       repo: 'https://github.com/Divyansh010605/AI-Fake-News-Detection-V2.0',
       demo: null,
     },
-    screenshot: '/images/veritas-placeholder.svg',
+    screenshot: null,
     highlights: [
       { numeral: '512', label: 'Max token context (DeBERTa v3)' },
       { numeral: 'FP16', label: 'Mixed precision training' },
@@ -126,7 +126,7 @@ export const projects = [
       repo: 'https://github.com/Divyansh010605/Distributed-Job-Scheduling-Platform',
       demo: null,
     },
-    screenshot: '/images/taskforge-placeholder.svg',
+    screenshot: null,
     highlights: [
       { numeral: 'Java 21', label: 'Spring Boot + Kafka core' },
       { numeral: 'DAG', label: 'Dependency + retry orchestration' },

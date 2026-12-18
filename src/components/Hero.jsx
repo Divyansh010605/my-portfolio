@@ -1,6 +1,9 @@
-import { profile } from '../data/portfolio';
+import { profile, projects } from '../data/portfolio';
 
 export default function Hero() {
+  const heroStats =
+    projects.find((project) => project.slug === 'advance-ris')?.highlights ?? [];
+
   return (
     <section
       id="top"
@@ -59,50 +62,22 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Chest X-ray visual with animated Grad-CAM heatmap overlay */}
-        <div className="lg:col-span-4">
-          <figure className="relative overflow-hidden border border-rule bg-surface">
-            <div className="relative aspect-[5/6] w-full overflow-hidden">
-              <img
-                src="/images/chest-xray-placeholder.svg"
-                alt="Chest radiograph placeholder with animated Grad-CAM attention heatmap overlay"
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-
-              {/* Animated Grad-CAM heatmap overlay */}
-              <div
-                aria-hidden="true"
-                className="gradcam-overlay pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(circle at 63% 44%, rgba(239, 68, 68, 0.56) 0%, rgba(245, 158, 11, 0.36) 22%, rgba(56, 189, 248, 0.16) 44%, transparent 66%), radial-gradient(circle at 36% 58%, rgba(245, 158, 11, 0.28) 0%, rgba(56, 189, 248, 0.12) 28%, transparent 52%)',
-                  mixBlendMode: 'screen',
-                }}
-              />
-
-              {/* Subtle vertical scan sweep */}
-              <div
-                aria-hidden="true"
-                className="scan-line pointer-events-none absolute inset-x-0 top-0 h-16"
-                style={{
-                  background:
-                    'linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.24), transparent)',
-                }}
-              />
+        {/* Right: minimal data-driven stats column aligned to bottom */}
+        <dl className="grid grid-cols-3 divide-x divide-rule lg:col-span-4 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:divide-rule">
+          {heroStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="px-3 first:pl-0 last:pr-0 lg:px-0 lg:py-5 lg:first:pt-0 lg:last:pb-0"
+            >
+              <dd className="font-display text-2xl font-semibold tracking-tight text-accent sm:text-4xl lg:text-5xl">
+                {stat.numeral}
+              </dd>
+              <dt className="mt-1 text-xs leading-snug text-muted sm:text-sm">
+                {stat.label}
+              </dt>
             </div>
-
-            <figcaption className="flex items-center justify-between border-t border-rule px-4 py-2.5">
-              <span className="text-xs font-medium text-ink">
-                LayerCAM / Grad-CAM Attribution
-              </span>
-              <span className="font-mono text-[11px] text-muted">
-                Placeholder · replace in /public/images/
-              </span>
-            </figcaption>
-          </figure>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
